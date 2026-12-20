@@ -1,0 +1,39 @@
+{
+  "name": "site-template",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node build-server.mjs",
+    "db:migrate": "node build-server.mjs && node -e \"import('./dist-server/network.js').then(m=>m.migrate()).then(console.log).catch(e=>{console.error(e.message);process.exit(1)})\"",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "deploy": "sst deploy",
+    "remove": "sst remove"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "lucide-react": "latest",
+    "pg": "^8.23.1",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "@eslint/js": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.28.2",
+    "eslint": "latest",
+    "eslint-plugin-react-hooks": "latest",
+    "eslint-plugin-react-refresh": "latest",
+    "globals": "latest",
+    "postcss": "^8.4.49",
+    "sst": "latest",
+    "tailwindcss": "^3.4.17",
+    "typescript-eslint": "latest"
+  }
+}
